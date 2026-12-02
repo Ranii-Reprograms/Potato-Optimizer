@@ -1,0 +1,6 @@
+name: "potato-optimizer"
+displayName: "Potato Phone FPS Booster"
+author: "Ranii-Reprograms"
+description: "Strips heavy mobile rendering overhead, particles, lights, and block animations for smooth late-game survival."
+version: "1.0"
+minGameVersion: 160
