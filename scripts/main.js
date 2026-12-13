@@ -37,26 +37,11 @@ Events.on(ClientLoadEvent, () => {
     });
 });
 
-// 5. Clear weather and enforce periodic memory/effect cleanup during waves
-let cleanupTimer = 0;
+// 5. Clear weather overlays (rain, sandstorms, spores)
 Events.run(Trigger.update, () => {
     if (!Vars.state.isPlaying()) return;
 
-    // Remove laggy weather overlays (rain, sandstorms, spores)
     if (Vars.state.rules.weather.size > 0) {
         Vars.state.rules.weather.clear();
-    }
-
-    // Purge lingering visual effects and decals every 3 seconds (180 ticks)
-    cleanupTimer++;
-    if (cleanupTimer >= 180) {
-        cleanupTimer = 0;
-        if (Groups.fx.size() > 50) {
-            Groups.fx.clear();
-        }
-        // Clear scorch marks and rubble decals on the floor
-        if (Vars.renderer && Vars.renderer.blocks) {
-            Vars.renderer.blocks.floor.clearTiles();
-        }
     }
 });
